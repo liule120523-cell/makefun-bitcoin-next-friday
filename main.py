@@ -45,6 +45,11 @@ def validate(line: str) -> str:
     # The single reason is positioning: crowded longs, thin spot bids.
     if "68% of accounts long" not in line:
         raise ValueError("line must name the crowded-long reason")
+    # Both tape levels the call is built on must stay in the line, so a
+    # reader can see the rejected high and the low being flushed.
+    for level in ("$48,745", "$46,693"):
+        if level not in line:
+            raise ValueError(f"line must keep the {level} level")
     return line
 
 
